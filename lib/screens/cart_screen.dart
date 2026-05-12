@@ -7,6 +7,7 @@ import '../constants/app_theme.dart';
 import '../widgets/custom_button.dart';
 import 'checkout_screen.dart';
 
+// anything
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
@@ -80,11 +81,15 @@ class _CartScreenState extends State<CartScreen> {
                           hintText: 'Enter promo code',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: AppColors.borderColor),
+                            borderSide: BorderSide(
+                              color: AppColors.borderColor,
+                            ),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide(color: AppColors.borderColor),
+                            borderSide: BorderSide(
+                              color: AppColors.borderColor,
+                            ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
@@ -144,10 +149,7 @@ class _CartScreenState extends State<CartScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Order Summary',
-                      style: AppTheme.subtitle1,
-                    ),
+                    Text('Order Summary', style: AppTheme.subtitle1),
                     const SizedBox(height: 16),
                     _buildSummaryRow(
                       'Subtotal',
@@ -214,16 +216,12 @@ class _CartScreenState extends State<CartScreen> {
           const SizedBox(height: 24),
           Text(
             'Your cart is empty',
-            style: AppTheme.heading3.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: AppTheme.heading3.copyWith(color: AppColors.textSecondary),
           ),
           const SizedBox(height: 8),
           Text(
             'Add some delicious pizzas to get started',
-            style: AppTheme.bodyText1.copyWith(
-              color: AppColors.textHint,
-            ),
+            style: AppTheme.bodyText1.copyWith(color: AppColors.textHint),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 32),
@@ -280,18 +278,15 @@ class _CartScreenState extends State<CartScreen> {
                   ),
                 ),
               ),
-              
+
               const SizedBox(width: 16),
-              
+
               // Pizza Details
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      cartItem.pizza.name,
-                      style: AppTheme.subtitle2,
-                    ),
+                    Text(cartItem.pizza.name, style: AppTheme.subtitle2),
                     const SizedBox(height: 4),
                     Text(
                       '${cartItem.size.name.toUpperCase()} • ${cartItem.selectedToppings.isEmpty ? "No extra toppings" : "${cartItem.selectedToppings.length} extra toppings"}',
@@ -307,22 +302,19 @@ class _CartScreenState extends State<CartScreen> {
                   ],
                 ),
               ),
-              
+
               // Delete Button
               IconButton(
                 onPressed: () {
                   cartProvider.removeItem(cartItem.id);
                 },
-                icon: Icon(
-                  Icons.delete_outline,
-                  color: AppColors.error,
-                ),
+                icon: Icon(Icons.delete_outline, color: AppColors.error),
               ),
             ],
           ),
-          
+
           const SizedBox(height: 16),
-          
+
           // Quantity Controls
           Row(
             children: [
@@ -385,7 +377,7 @@ class _CartScreenState extends State<CartScreen> {
               ),
             ],
           ),
-          
+
           if (cartItem.selectedToppings.isNotEmpty) ...[
             const SizedBox(height: 12),
             Wrap(
@@ -393,16 +385,17 @@ class _CartScreenState extends State<CartScreen> {
               runSpacing: 4,
               children: cartItem.selectedToppings.map((topping) {
                 return Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.primary.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
                     topping,
-                    style: AppTheme.caption.copyWith(
-                      color: AppColors.primary,
-                    ),
+                    style: AppTheme.caption.copyWith(color: AppColors.primary),
                   ),
                 );
               }).toList(),
@@ -413,7 +406,12 @@ class _CartScreenState extends State<CartScreen> {
     );
   }
 
-  Widget _buildSummaryRow(String label, String value, Color valueColor, {bool isTotal = false}) {
+  Widget _buildSummaryRow(
+    String label,
+    String value,
+    Color valueColor, {
+    bool isTotal = false,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
